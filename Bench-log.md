@@ -44,13 +44,13 @@ test bench::nonempty_logger_clone ... bench:          52 ns/iter (+/- 3)
 test bench::nonempty_logger_new   ... bench:         107 ns/iter (+/- 1)
 ```
 
-`&'a str` in `RecordInfo` (in progress)
+`&'a str` in `RecordInfo` - `31912f1`
 
 ```
-test bench::empty_log_discard     ... bench:          26 ns/iter (+/- 0)
+test bench::empty_log_discard     ... bench:          24 ns/iter (+/- 0)
 test bench::empty_logger_clone    ... bench:          21 ns/iter (+/- 0)
 test bench::empty_logger_new      ... bench:          25 ns/iter (+/- 0)
-test bench::nonempty_log_discard  ... bench:          26 ns/iter (+/- 0)
+test bench::nonempty_log_discard  ... bench:          24 ns/iter (+/- 0)
 test bench::nonempty_logger_clone ... bench:          51 ns/iter (+/- 0)
-test bench::nonempty_logger_new   ... bench:         107 ns/iter (+/- 0)
+test bench::nonempty_logger_new   ... bench:         108 ns/iter (+/- 0)
 ```
