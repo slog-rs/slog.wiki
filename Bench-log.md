@@ -54,3 +54,14 @@ test bench::nonempty_log_discard  ... bench:          24 ns/iter (+/- 0)
 test bench::nonempty_logger_clone ... bench:          51 ns/iter (+/- 0)
 test bench::nonempty_logger_new   ... bench:         108 ns/iter (+/- 0)
 ```
+
+static dispatch - `39e6b5e`
+
+```
+test bench::empty_log_discard     ... bench:           5 ns/iter (+/- 0)
+test bench::empty_logger_clone    ... bench:          17 ns/iter (+/- 0)
+test bench::empty_logger_new      ... bench:          24 ns/iter (+/- 0)
+test bench::nonempty_log_discard  ... bench:           5 ns/iter (+/- 1)
+test bench::nonempty_logger_clone ... bench:          47 ns/iter (+/- 0)
+test bench::nonempty_logger_new   ... bench:         109 ns/iter (+/- 0)
+```
