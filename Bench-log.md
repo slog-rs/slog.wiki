@@ -65,3 +65,18 @@ test bench::nonempty_log_discard  ... bench:           5 ns/iter (+/- 1)
 test bench::nonempty_logger_clone ... bench:          47 ns/iter (+/- 0)
 test bench::nonempty_logger_new   ... bench:         109 ns/iter (+/- 0)
 ```
+
+bench better - `cb037ce`
+
+```
+test log_discard_empty                   ... bench:           8 ns/iter (+/- 0)
+test log_discard_i32closure              ... bench:           8 ns/iter (+/- 0)
+test log_discard_i32val                  ... bench:           8 ns/iter (+/- 0)
+test log_discard_nonempty                ... bench:           8 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32closure ... bench:       1,251 ns/iter (+/- 14)
+test log_stream_json_blackbox_i32val     ... bench:       1,248 ns/iter (+/- 4)
+test logger_clone_empty                  ... bench:          22 ns/iter (+/- 0)
+test logger_clone_nonempty               ... bench:          54 ns/iter (+/- 0)
+test logger_new_empty                    ... bench:          31 ns/iter (+/- 0)
+test logger_new_nonempty                 ... bench:         112 ns/iter (+/- 1)
+```
