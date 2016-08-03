@@ -1,5 +1,19 @@
 Benchmark dump archive. Starting from most recent ones.
 
+Use `Box` instead of `Arc` in `OwnedKeyValue` - `95a75a2`
+```
+test log_discard_empty                   ... bench:           7 ns/iter (+/- 0)
+test log_discard_i32closure              ... bench:           7 ns/iter (+/- 0)
+test log_discard_i32val                  ... bench:           7 ns/iter (+/- 0)
+test log_discard_nonempty                ... bench:           7 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32closure ... bench:       1,249 ns/iter (+/- 13)
+test log_stream_json_blackbox_i32val     ... bench:       1,269 ns/iter (+/- 8)
+test logger_clone_empty                  ... bench:          20 ns/iter (+/- 0)
+test logger_clone_nonempty               ... bench:          19 ns/iter (+/- 0)
+test logger_new_empty                    ... bench:          54 ns/iter (+/- 0)
+test logger_new_nonempty                 ... bench:          76 ns/iter (+/- 0)
+```
+
 owned arc chaining  - `6a0d69f`
 
 ```
