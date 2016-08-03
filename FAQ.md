@@ -1,4 +1,4 @@
-##### Can I try slog without modifying my code (too much)?
+#### Can I try slog without modifying my code (too much)?
 
 Yes. See [slog-stdlog](http://dpc.pw/slog-rs/slog_stdlog/index.html) crate and [slog oldlogging examples](https://github.com/dpc/slog-rs/blob/master/examples/oldlogging.rs)
 
@@ -13,3 +13,11 @@ fn main() {
      info!("standard logging redirected to slog");
  }
 ```
+
+#### Won't `info!` and similar macros from `slog` clash with `log` macros?
+
+If you start a new project, you should just use `slog` and not `log`.
+
+If you're just trying out `slog` in existing project, you can use [slog-stdlog](http://dpc.pw/slog-rs/slog_stdlog/index.html) and keep using `log` crate macros. During transition period to `slog`, you can use alternative names of `slog` macros. See [`slog` alternative names example](https://github.com/dpc/slog-rs/blob/master/examples/alternative_names.rs)
+
+Generally if you decided to use `slog` you should transition 
