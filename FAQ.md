@@ -20,4 +20,6 @@ If you start a new project, you should just use `slog` and not `log`.
 
 If you're just trying out `slog` in existing project, you can use [slog-stdlog](http://dpc.pw/slog-rs/slog_stdlog/index.html) and keep using `log` crate macros. During transition period to `slog`, you can use alternative names of `slog` macros. See [`slog` alternative names example](https://github.com/dpc/slog-rs/blob/master/examples/alternative_names.rs)
 
-Generally if you decided to use `slog` you should transition 
+#### Can I output file, line module and similar.
+
+Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want.
