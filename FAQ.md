@@ -22,4 +22,4 @@ If you're just trying out `slog` in existing project, you can use [slog-stdlog](
 
 #### Can I output file, line module and similar.
 
-Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want.
+Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want. See [slog file-line-module example](https://github.com/dpc/slog-rs/blob/master/examples/file-line-module.rs).
