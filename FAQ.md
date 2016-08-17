@@ -14,6 +14,21 @@ fn main() {
  }
 ```
 
+or if you were using `env_logger` before:
+
+```rust
+#[macro_use]
+extern crate log;
+extern crate slog_envlogger;
+
+fn main() {
+     slog_envlogger::init().unwrap();
+     // Note: this `info!(...)` macro comes from `log` crate
+     info!("standard logging redirected to slog");
+ }
+```
+
+
 #### Won't `info!` and similar macros from `slog` clash with `log` macros?
 
 If you start a new project, you should just use `slog` and not `log`.
@@ -23,3 +38,7 @@ If you're just trying out `slog` in existing project, you can use [slog-stdlog](
 #### Can I output file, line module and similar.
 
 Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want. See [slog file-line-module example](https://github.com/dpc/slog-rs/blob/master/examples/file-line-module.rs).
+
+#### Can I disable some logging levels at compile time
+
+Yes. `slog-rs` provides the same Cargo `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. 
