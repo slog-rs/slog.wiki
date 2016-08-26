@@ -41,4 +41,4 @@ Yes. Every closure-value is provided with `RecordInfo` argument which contains t
 
 #### Can I disable some logging levels at compile time
 
-Yes. `slog-rs` provides the same Cargo `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. 
+Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. 
