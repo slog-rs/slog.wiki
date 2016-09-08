@@ -1,6 +1,6 @@
 Benchmark dump archive. Starting from most recent ones.
 
-Better thread-local io buffers - ``
+Better thread-local io buffers - `eda34d6`
 
 ```
 test log_discard_empty                       ... bench:           3 ns/iter (+/- 0)
