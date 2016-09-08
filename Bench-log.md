@@ -1,5 +1,39 @@
 Benchmark dump archive. Starting from most recent ones.
 
+Better thread-local io buffers - ``
+
+```
+test log_discard_empty                       ... bench:           3 ns/iter (+/- 0)
+test log_discard_i32closure                  ... bench:           4 ns/iter (+/- 0)
+test log_discard_i32val                      ... bench:           4 ns/iter (+/- 0)
+test log_discard_nonempty                    ... bench:           4 ns/iter (+/- 0)
+test log_filter_out_empty                    ... bench:           3 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32closure     ... bench:         975 ns/iter (+/- 9)
+test log_stream_json_blackbox_i32pushclosure ... bench:         974 ns/iter (+/- 6)
+test log_stream_json_blackbox_i32val         ... bench:         974 ns/iter (+/- 5)
+test log_stream_json_blackbox_strclosure     ... bench:       1,048 ns/iter (+/- 10)
+test log_stream_json_blackbox_strpushclosure ... bench:       1,025 ns/iter (+/- 7)
+test logger_clone_empty                      ... bench:          18 ns/iter (+/- 0)
+test logger_clone_nonempty                   ... bench:          18 ns/iter (+/- 0)
+test logger_new_empty                        ... bench:          41 ns/iter (+/- 0)
+test logger_new_nonempty                     ... bench:          66 ns/iter (+/- 0)
+```
+
+Use `Box` instead of `Arc` in `OwnedKeyValue` - `95a75a2` -- **after I upgraded my desktop**
+
+```
+test log_discard_empty                   ... bench:           5 ns/iter (+/- 0)
+test log_discard_i32closure              ... bench:           6 ns/iter (+/- 0)
+test log_discard_i32val                  ... bench:           6 ns/iter (+/- 0)
+test log_discard_nonempty                ... bench:           6 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32closure ... bench:         876 ns/iter (+/- 4)
+test log_stream_json_blackbox_i32val     ... bench:         875 ns/iter (+/- 5)
+test logger_clone_empty                  ... bench:          18 ns/iter (+/- 0)
+test logger_clone_nonempty               ... bench:          19 ns/iter (+/- 0)
+test logger_new_empty                    ... bench:          42 ns/iter (+/- 0)
+test logger_new_nonempty                 ... bench:          64 ns/iter (+/- 0)
+```
+
 Use `Box` instead of `Arc` in `OwnedKeyValue` - `95a75a2`
 ```
 test log_discard_empty                   ... bench:           7 ns/iter (+/- 0)
