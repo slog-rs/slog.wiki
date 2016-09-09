@@ -1,5 +1,29 @@
 Benchmark dump archive. Starting from most recent ones.
 
+Json without default fields - `d0fe9be`
+
+```
+test log_discard_empty                             ... bench:           3 ns/iter (+/- 0)
+test log_discard_i32closure                        ... bench:           4 ns/iter (+/- 0)
+test log_discard_i32val                            ... bench:           4 ns/iter (+/- 0)
+test log_discard_nonempty                          ... bench:           4 ns/iter (+/- 1)
+test log_filter_out_empty                          ... bench:           3 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          92 ns/iter (+/- 6)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          93 ns/iter (+/- 5)
+test log_stream_empty_json_blackbox_i32val         ... bench:          94 ns/iter (+/- 5)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         173 ns/iter (+/- 9)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:         155 ns/iter (+/- 8)
+test log_stream_json_blackbox_i32closure           ... bench:         994 ns/iter (+/- 72)
+test log_stream_json_blackbox_i32pushclosure       ... bench:       1,040 ns/iter (+/- 9)
+test log_stream_json_blackbox_i32val               ... bench:       1,041 ns/iter (+/- 1)
+test log_stream_json_blackbox_strclosure           ... bench:       1,092 ns/iter (+/- 54)
+test log_stream_json_blackbox_strpushclosure       ... bench:       1,102 ns/iter (+/- 9)
+test logger_clone_empty                            ... bench:          21 ns/iter (+/- 0)
+test logger_clone_nonempty                         ... bench:          21 ns/iter (+/- 0)
+test logger_new_empty                              ... bench:          43 ns/iter (+/- 2)
+test logger_new_nonempty                           ... bench:          70 ns/iter (+/- 3)
+```
+
 Better thread-local io buffers - `eda34d6`
 
 ```
