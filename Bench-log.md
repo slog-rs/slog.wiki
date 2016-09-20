@@ -1,5 +1,31 @@
 Benchmark dump archive. Starting from most recent ones.
 
+`6cfc54c`
+
+```
+test log_discard_empty                             ... bench:           2 ns/iter (+/- 0)
+test log_discard_i32closure                        ... bench:           3 ns/iter (+/- 1)
+test log_discard_i32val                            ... bench:           3 ns/iter (+/- 1)
+test log_discard_nonempty                          ... bench:           3 ns/iter (+/- 1)
+test log_discard_nonempty_10                       ... bench:          13 ns/iter (+/- 1)
+test log_filter_out_empty                          ... bench:           2 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          66 ns/iter (+/- 10)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          71 ns/iter (+/- 45)
+test log_stream_empty_json_blackbox_i32val         ... bench:          66 ns/iter (+/- 4)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         122 ns/iter (+/- 6)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:         111 ns/iter (+/- 7)
+test log_stream_json_blackbox_i32closure           ... bench:       1,013 ns/iter (+/- 36)
+test log_stream_json_blackbox_i32pushclosure       ... bench:       1,024 ns/iter (+/- 21)
+test log_stream_json_blackbox_i32val               ... bench:       1,081 ns/iter (+/- 54)
+test log_stream_json_blackbox_strclosure           ... bench:       1,077 ns/iter (+/- 42)
+test log_stream_json_blackbox_strpushclosure       ... bench:       1,062 ns/iter (+/- 40)
+test logger_clone_empty                            ... bench:          20 ns/iter (+/- 1)
+test logger_clone_nonempty                         ... bench:          20 ns/iter (+/- 0)
+test logger_new_empty                              ... bench:          40 ns/iter (+/- 1)
+test logger_new_nonempty                           ... bench:          67 ns/iter (+/- 2)
+test logger_new_nonempty_10                        ... bench:         206 ns/iter (+/- 5)
+```
+
 Rework macros - `92c86ef`
 
 ```
