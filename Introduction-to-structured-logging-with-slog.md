@@ -20,7 +20,40 @@ Libraries typically should not build their own drains, and instead rely on `Logg
 
 ## Loggers
 
-TBD
+In `slog` any logging statement requires a `Logger` object.
+
+The first `Logger` created will always have to be a root `Logger` using [`slog::Logger::root`](http://dpc.pw/slog-rs/slog/struct.Logger.html#method.root). Any other `Logger` objects can be build from the existing ones as it's child, using [`slog::Logger::new`](http://dpc.pw/slog-rs/slog/struct.Logger.html#method.new).
+
+Each `Logger` has a list of keys and values pairs associated with it. Each time a child `Logger` is created it inherits all the pairs from its parent. These allows building a contextual information, that corresponds to the logical execution-level structure of the application, as opposed to the structure of the code itself.
+
+Eg. An application has it's own context data like:
+
+* time it was build and revision of the code used
+* time when it was started
+
+Then inside application there might be different components like:
+
+* web server with information on:
+  * the ip and port it is listening on
+* (multiple) job processing threads each with:
+  * directory it's working on
+
+A web server handles request from multiple peers, each described by:
+
+* user id
+* IP
+
+A job processing handles different jobs described by:
+
+* user id
+* file
+* type
+
+For each of the above components, typically a new `Logger` object would be created, adding more information to the parent-component. So then, when an error case is handled, logging can be just:
+
+    error!(job.logger, "write failed"; 'error' => error);
+
+And that would cause application to log a message containing, both the error itself, and information about it's logical runtime context: which file, what type of a job, for which user, and so on.
 
 ## Crates
 
