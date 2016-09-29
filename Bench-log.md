@@ -1,5 +1,31 @@
 Benchmark dump archive. Starting from most recent ones.
 
+`6574ea7` - After no-alloc decorators
+
+```
+test log_discard_empty                             ... bench:           2 ns/iter (+/- 0)
+test log_discard_i32closure                        ... bench:           4 ns/iter (+/- 0)
+test log_discard_i32val                            ... bench:           4 ns/iter (+/- 0)
+test log_discard_nonempty                          ... bench:           4 ns/iter (+/- 0)
+test log_discard_nonempty_10                       ... bench:          13 ns/iter (+/- 0)
+test log_filter_out_empty                          ... bench:           2 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          72 ns/iter (+/- 7)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          70 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_i32val         ... bench:          71 ns/iter (+/- 1)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         124 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:         112 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32closure           ... bench:          70 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32pushclosure       ... bench:          70 ns/iter (+/- 0)
+test log_stream_json_blackbox_i32val               ... bench:          70 ns/iter (+/- 1)
+test log_stream_json_blackbox_strclosure           ... bench:         126 ns/iter (+/- 0)
+test log_stream_json_blackbox_strpushclosure       ... bench:         112 ns/iter (+/- 1)
+test logger_clone_empty                            ... bench:          20 ns/iter (+/- 0)
+test logger_clone_nonempty                         ... bench:          20 ns/iter (+/- 0)
+test logger_new_empty                              ... bench:          43 ns/iter (+/- 1)
+test logger_new_nonempty                           ... bench:          70 ns/iter (+/- 0)
+test logger_new_nonempty_10                        ... bench:         173 ns/iter (+/- 3)
+```
+
 `6cfc54c`
 
 ```
