@@ -18,6 +18,23 @@ A root `Drain` is a drain that never returns any Errors (`type Error = Never`). 
 
 Libraries typically should not build their own drains, and instead rely on `Logger`s provided by the library user. A typical `log` crate-backward-compatibile approach has been documented in [`slog`-using example library](https://github.com/dpc/slog-rs/blob/master/crates/example-lib/lib.rs).
 
+Let's take a look at the example drain hierarchy:
+
+```rust
+let file = File::create("/tmp/myloggingfile").unwrap();
+let stream = slog_stream::stream(file, slog_json::new().build());
+let syslog = slog_syslog::unix_3164(slog_syslog::Facility::LOG_DAEMON);
+let root = Logger::root(Duplicate::new(
+        LevelFilter::new(stream, Level::Info),
+        LevelFilter::new(syslog, Level::Warning),
+).fuse(), o!());
+```
+
+from an [drain-graph.rs example](https://github.com/dpc/slog-rs/blob/e442b5901576c07e8395589f724b9dda104287e7/examples/drain-graph.rs)
+
+The graph illustrating the drain-hierarchy created:
+
+![slog drain hierarchy example](http://i.imgur.com/aIhO9HL.png)
 ## Loggers
 
 In `slog` any logging statement requires a `Logger` object.
