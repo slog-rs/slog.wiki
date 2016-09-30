@@ -34,7 +34,7 @@ from an [drain-graph.rs example](https://github.com/dpc/slog-rs/blob/e442b590157
 
 The graph illustrating the drain-hierarchy created:
 
-![slog drain hierarchy example](http://i.imgur.com/aIhO9HL.png)
+![slog drain hierarchy example](http://i.imgur.com/IYKCLTM.png)
 ## Loggers
 
 In `slog` any logging statement requires a `Logger` object.
