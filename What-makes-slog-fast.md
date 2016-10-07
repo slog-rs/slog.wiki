@@ -1,6 +1,6 @@
 ## Avoiding allocations
 
-Slog rigorously avoids allocation.
+Slog rigorously avoids allocation. In fact the only place in the core `slog` library that uses allocation, are values associated with loggers.
 
 Every logging statement forms a [`Record`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L121) structure that encapsulates all the logging information.
 
@@ -54,3 +54,8 @@ Formatting logging message takes time, so [`Record<'a>` contains `Arguments<'a>]
 
 All key-values associated with logging records are taken as a [static array of references](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L553). All key-values associated with loggers are [Arc-chained vectors of Boxed values](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L558) to avoid having to copy them. [`Serialize trait`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/ser.rs#L73) makes it possible to defer actual serialization of any key-value pairs to the time when it's actually required.
 
+## Compile time logging filtering
+
+Most logging application won't every print debug or trace level logging messages in production (release) builds. That is why by default `slog` does remove `trace!` and `debug!` logging statements in compile time. This can be overridden using `cargo`'s "feature flags", and makes both `trace!` and `debug!` practically free both performance and code-size wise. Hopefully that will encourage liberal usage, even in performance sensitive code.
+
+For a bit different reasons, `trace!` messages are by default not compiled in, even in debug builds: most of the time they just blow up the log, hidding what's important. When they are really needed, they can be re-enabled with "feature flags". 
