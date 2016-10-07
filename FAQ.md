@@ -42,3 +42,7 @@ Yes. Every closure-value is provided with `RecordInfo` argument which contains t
 #### Can I disable some logging levels at compile time
 
 Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. 
+
+#### Do I have to pass `Logger` around?
+
+Not really. You can help yourself using (`slog-scope`)[https://crates.io/crates/slog-scope/].
