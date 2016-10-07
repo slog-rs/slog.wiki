@@ -1,0 +1,56 @@
+## Avoiding allocations
+
+Slog rigorously avoids allocation.
+
+Every logging statement forms a [`Record`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L121) structure that encapsulates all the logging information.
+
+```
+pub struct Record<'a> {
+    meta: &'a RecordStatic<'a>,
+    msg: fmt::Arguments<'a>,
+    values: &'a [BorrowedKeyValue<'a>],
+}
+```
+
+
+Notice the lifetimes and that a part of `Record` is moved to [`RecordStatic`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L98) it is:
+
+```
+pub struct RecordStatic<'a> {
+    /// Logging level
+    pub level: Level,
+    /// File
+    pub file: &'static str,
+    /// Line
+    pub line: u32,
+    /// Column (currently not implemented)
+    pub column: u32,
+    /// Function (currently not implemented)
+    pub function: &'static str,
+    /// Module
+    pub module: &'static str,
+    /// Target - for backward compatibility with `log`
+    pub target: &'a str,
+}
+```
+
+This makes it possible to [create `RecordStatic` as a `static` variable](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L262)
+and thus put the data that is constant for a given logging statement in the read-only section of the binary, instead of re-creating it every time.
+
+
+It's a big improvement, taking microbenchmark from 6ns to 2ns. Without it, every field of `RecordStatic` would have to be initialized on stack every time `Record` is created. With it - `Record` is created on stack with only three fields.
+
+## Static dispatch
+
+Handling logging records in `slog` is based on [`Drain` trait](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L9). By using a trait, it's possible to parametrize `struct`s implementing `Drain`, with other `Drains`. Eg. [`LevelFilter`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L151) implements `Drain` by wrapping different `Drain` and filtering-out all the logging records of insufficient logging level. Thanks to the Rust static dispatch, it's a cost-free abstraction. The resulting code is as efficient as hand-written one, while `Drain`s can be nicely combined like LEGO blocks.
+
+## Avoid doing anything until it's absolutely needed
+
+Most of the time, most of the logging will be discarded. That's why it's important to avoid any work, until it's necessary.
+
+Taking current system time is slow. That's why `Record` does not contain any timestamp. If any `Drain` wants to print it - it will have to take it manually.
+
+Formatting logging message takes time, so [`Record<'a>` contains `Arguments<'a>](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L123) and [only if any drain really needs the formatted message it will format it manually](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/term/lib.rs#L70).
+
+All key-values associated with logging records are taken as a [static array of references](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L553). All key-values associated with loggers are [Arc-chained vectors of Boxed values](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L558) to avoid having to copy them. [`Serialize trait`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/ser.rs#L73) makes it possible to defer actual serialization of any key-value pairs to the time when it's actually required.
+
