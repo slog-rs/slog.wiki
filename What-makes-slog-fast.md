@@ -1,6 +1,15 @@
+
+## Static dispatch
+
+Handling logging records in `slog` is based on [`Drain` trait](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L9). By using a trait, it's possible to parametrize `struct`s implementing `Drain`, with other `Drains`. Eg. [`LevelFilter`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L151) implements `Drain` by wrapping different `Drain` and filtering-out all the logging records of insufficient logging level. Thanks to the Rust static dispatch, it's a cost-free abstraction. The resulting code is as efficient as hand-written one, while `Drain`s can be nicely combined like LEGO blocks.
+
 ## Avoiding allocations
 
 Slog rigorously avoids allocation. In fact the only place in the core `slog` library that uses allocation, are values associated with loggers.
+
+When particular `Drain` needs a buffer for serialization, a [`thread_local` reusable vectors are employed](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/stream/lib.rs#L24) and `Vec::clear()` is used to keep them empty, without reallocating memory. This pattern is easy to use, saving allocation time, keeping the same buffer memory in CPU cache, without need for synchronization of concurrent calls. 
+
+## Using lifetimes for temporary data
 
 Every logging statement forms a [`Record`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L121) structure that encapsulates all the logging information.
 
@@ -40,9 +49,6 @@ and thus put the data that is constant for a given logging statement in the read
 
 It's a big improvement, taking microbenchmark from 6ns to 2ns. Without it, every field of `RecordStatic` would have to be initialized on stack every time `Record` is created. With it - `Record` is created on stack with only three fields.
 
-## Static dispatch
-
-Handling logging records in `slog` is based on [`Drain` trait](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L9). By using a trait, it's possible to parametrize `struct`s implementing `Drain`, with other `Drains`. Eg. [`LevelFilter`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_drain.rs#L151) implements `Drain` by wrapping different `Drain` and filtering-out all the logging records of insufficient logging level. Thanks to the Rust static dispatch, it's a cost-free abstraction. The resulting code is as efficient as hand-written one, while `Drain`s can be nicely combined like LEGO blocks.
 
 ## Avoid doing anything until it's necessary
 
