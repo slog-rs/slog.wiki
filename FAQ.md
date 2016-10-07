@@ -45,4 +45,4 @@ Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard 
 
 #### Do I have to pass `Logger` around?
 
-Not really. You can help yourself using (`slog-scope`)[https://crates.io/crates/slog-scope/].
+Not really. You can help yourself using [`slog-scope`](https://crates.io/crates/slog-scope/).
