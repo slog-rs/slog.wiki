@@ -62,6 +62,6 @@ All key-values associated with logging records are taken as a [static array of r
 
 ## Compile time logging filtering
 
-Most logging application won't every print debug or trace level logging messages in production (release) builds. That is why by default `slog` does remove `trace!` and `debug!` logging statements in compile time. This can be overridden using `cargo`'s "feature flags", and makes both `trace!` and `debug!` practically free both performance and code-size wise. Hopefully that will encourage liberal usage, even in performance sensitive code.
+Most logging application won't ever print debug or trace level logging messages in production (release builds). That is why by default `slog` removes `trace!` and `debug!` logging statements at compile time. This can be overridden using `cargo`'s "feature flags", and makes both `trace!` and `debug!` practically free both performance and code-size wise. Hopefully that will encourage liberal usage, even in performance sensitive code.
 
 For a bit different reasons, `trace!` messages are by default not compiled in, even in debug builds: most of the time they just blow up the log, hidding what's important. When they are really needed, they can be re-enabled with "feature flags". 
