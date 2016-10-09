@@ -5,7 +5,7 @@ Handling logging records in `slog` is based on [`Drain` trait](https://github.co
 
 ## Avoiding allocations
 
-Slog rigorously avoids allocation. In fact the only place in the core `slog` library that uses allocation, are values associated with loggers.
+Slog rigorously avoids allocation. In fact the only place in the core `slog` library that uses allocation, are values associated with loggers, that are placed on heap with `Box` and then reference counted with `Arc`.
 
 When particular `Drain` needs a buffer for serialization, a [`thread_local` reusable vectors are employed](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/stream/lib.rs#L24) and `Vec::clear()` is used to keep them empty, without reallocating memory. This pattern is easy to use, saving allocation time, keeping the same buffer memory in CPU cache, without need for synchronization of concurrent calls. 
 
