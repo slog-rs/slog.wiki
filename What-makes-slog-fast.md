@@ -9,6 +9,21 @@ Slog rigorously avoids allocation. In fact the only place in the core `slog` lib
 
 When particular `Drain` needs a buffer for serialization, a [`thread_local` reusable vectors are employed](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/stream/lib.rs#L24) and `Vec::clear()` is used to keep them empty, without reallocating memory. This pattern is easy to use, saving allocation time, keeping the same buffer memory in CPU cache, without need for synchronization of concurrent calls. 
 
+Another technique to avoid allocation is to accept `io::Write` in formatting/serialization APIs, and writing formatted data directly to it, instead of returning objects to the caller, and letting it do it manually. 
+
+```
+fn format_me<W : io::Write>(&self, io : &mut W) -> io::Result<()>
+```
+
+vs
+
+```
+fn format_me(&self) -> String
+```
+
+While the second version looks nicer and shorter it has two disadvantages: it allocates, and it does not compose well. Eg. What happens if `format_me` needs to format a sub-element of `&self`. If the same type of API is used for sub-element, that's another allocation. The first method can just pass the `io` to the sub-element method.
+
+
 ## Using lifetimes for temporary data
 
 Every logging statement forms a [`Record`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L121) structure that encapsulates all the logging information.
