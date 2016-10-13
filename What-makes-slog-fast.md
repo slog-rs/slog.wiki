@@ -1,3 +1,4 @@
+Rust is extremely well suited for writing efficient, performance conscious code. Bellow is the description of the methods that slog implementation is using to achieve great performance.
 
 ## Static dispatch
 
