@@ -1,5 +1,36 @@
 Benchmark dump archive. Starting from most recent ones.
 
+`732047` BREAKING: Rewrite handling of owned values.
+
+
+```
+test log_discard_empty                             ... bench:           2 ns/iter (+/[1/358]
+test log_discard_i32closure                        ... bench:           3 ns/iter (+/- 1)
+test log_discard_i32val                            ... bench:           4 ns/iter (+/- 0)
+test log_discard_nonempty                          ... bench:           4 ns/iter (+/- 1)
+test log_discard_nonempty_10                       ... bench:          13 ns/iter (+/- 0)
+test log_filter_out_empty                          ... bench:           2 ns/iter (+/- 0)
+test log_stream_empty_json_blackbox_10             ... bench:         439 ns/iter (+/- 2)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          62 ns/iter (+/- 4)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          62 ns/iter (+/- 5)
+test log_stream_empty_json_blackbox_i32val         ... bench:          63 ns/iter (+/- 4)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         112 ns/iter (+/- 3)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:          97 ns/iter (+/- 5)
+test log_stream_json_blackbox_10                   ... bench:       1,487 ns/iter (+/- 67)
+test log_stream_json_blackbox_i32closure           ... bench:         993 ns/iter (+/- 5)
+test log_stream_json_blackbox_i32pushclosure       ... bench:       1,000 ns/iter (+/- 38)
+test log_stream_json_blackbox_i32val               ... bench:         995 ns/iter (+/- 41)
+test log_stream_json_blackbox_strclosure           ... bench:       1,038 ns/iter (+/- 64)
+test log_stream_json_blackbox_strpushclosure       ... bench:       1,020 ns/iter (+/- 61)
+test logger_clone_empty                            ... bench:          21 ns/iter (+/- 0)
+test logger_clone_nonempty                         ... bench:          20 ns/iter (+/- 1)
+test logger_new_empty                              ... bench:          22 ns/iter (+/- 0)
+test logger_new_nonempty                           ... bench:          54 ns/iter (+/- 0)
+test logger_new_nonempty_10                        ... bench:          64 ns/iter (+/- 2)
+test tmp_file_write_1b                             ... bench:         449 ns/iter (+/- 11)
+test tmp_file_write_1kib                           ... bench:         583 ns/iter (+/- 32)
+```
+
 `6cfc54c`
 
 ```
