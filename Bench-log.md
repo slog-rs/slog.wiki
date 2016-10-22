@@ -1,5 +1,43 @@
 Benchmark dump archive. Starting from most recent ones.
 
+`7347a13` - Switch `AsyncStramer` to use `slog_extra::Async`
+
+```
+test log_discard_empty                             ... bench:           2 ns/iter (+/- 1)
+test log_discard_i32closure                        ... bench:           3 ns/iter (+/- 1)
+test log_discard_i32val                            ... bench:           3 ns/iter (+/- 1)
+test log_discard_nonempty                          ... bench:           3 ns/iter (+/- 0)
+test log_discard_nonempty_10                       ... bench:          12 ns/iter (+/- 1)
+test log_filter_out_empty                          ... bench:           2 ns/iter (+/- 0)
+test log_stream_async_empty_json_blackbox_10       ... bench:         468 ns/iter (+/- 10)
+test log_stream_async_empty_json_blackbox_i32val   ... bench:         195 ns/iter (+/- 6)
+test log_stream_async_empty_json_blackbox_log_10   ... bench:         140 ns/iter (+/- 8)
+test log_stream_async_json_blackbox_10             ... bench:         481 ns/iter (+/- 24)
+test log_stream_async_json_blackbox_i32val         ... bench:         182 ns/iter (+/- 28)
+test log_stream_async_json_blackbox_log_10         ... bench:         134 ns/iter (+/- 8)
+test log_stream_empty_json_blackbox_10             ... bench:         407 ns/iter (+/- 14)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          62 ns/iter (+/- 3)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          62 ns/iter (+/- 2)
+test log_stream_empty_json_blackbox_i32val         ... bench:          63 ns/iter (+/- 4)
+test log_stream_empty_json_blackbox_log_10         ... bench:         440 ns/iter (+/- 22)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         112 ns/iter (+/- 5)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:          97 ns/iter (+/- 7)
+test log_stream_json_blackbox_10                   ... bench:       1,332 ns/iter (+/- 71)
+test log_stream_json_blackbox_i32closure           ... bench:         939 ns/iter (+/- 29)
+test log_stream_json_blackbox_i32pushclosure       ... bench:         949 ns/iter (+/- 57)
+test log_stream_json_blackbox_i32val               ... bench:         949 ns/iter (+/- 51)
+test log_stream_json_blackbox_log_10               ... bench:       1,362 ns/iter (+/- 76)
+test log_stream_json_blackbox_strclosure           ... bench:       1,001 ns/iter (+/- 57)
+test log_stream_json_blackbox_strpushclosure       ... bench:         977 ns/iter (+/- 48)
+test logger_clone_empty                            ... bench:          20 ns/iter (+/- 1)
+test logger_clone_nonempty                         ... bench:          20 ns/iter (+/- 1)
+test logger_new_empty                              ... bench:          21 ns/iter (+/- 1)
+test logger_new_nonempty                           ... bench:          54 ns/iter (+/- 2)
+test logger_new_nonempty_10                        ... bench:          63 ns/iter (+/- 3)
+test tmp_file_write_1b                             ... bench:         472 ns/iter (+/- 25)
+test tmp_file_write_1kib                           ... bench:         581 ns/iter (+/- 28)
+```
+
 `732047` BREAKING: Rewrite handling of owned values.
 
 
