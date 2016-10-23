@@ -9,7 +9,9 @@ extern crate slog_stdlog;
 
 fn main() {
      slog_stdlog::init().unwrap();
-     // Note: this `info!(...)` macro comes from `log` crate
+     // Note: this `info!(...)` macro comes from `log` crate, but it will
+     // delivered to slog handling
+     // See https://docs.rs/slog-stdlog/1.1.0/slog_stdlog/fn.set_logger.html
      info!("standard logging redirected to slog");
  }
 ```
@@ -33,15 +35,15 @@ fn main() {
 
 If you start a new project, you should just use `slog` and not `log`.
 
-If you're just trying out `slog` in existing project, you can use [slog-stdlog](http://dpc.pw/slog-rs/slog_stdlog/index.html) and keep using `log` crate macros. During transition period to `slog`, you can use alternative names of `slog` macros. See [`slog` alternative names example](https://github.com/dpc/slog-rs/blob/master/examples/alternative_names.rs)
+If you're just trying out `slog` in existing project, you can use [slog-stdlog](http://dpc.pw/slog-rs/slog_stdlog/index.html) and keep using `log` crate macros. During transition period to `slog`, you can use alternative names of `slog` macros. See [`slog` alternative names example](https://github.com/slog-rs/gittest/blob/master/examples/alternative_names.rs)
 
-#### Can I output file, line module and similar.
+#### Can I output file, line module and similar meta-information
 
-Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want. See [slog file-line-module example](https://github.com/dpc/slog-rs/blob/master/examples/file-line-module.rs).
+Yes. Every closure-value is provided with `RecordInfo` argument which contains that information. Output it under any name you want, any way you want. See [slog file-line-module example](https://github.com/slog-rs/gittest/blob/master/examples/file-line-module.rs).
 
 #### Can I disable some logging levels at compile time
 
-Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. 
+Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard `log` did, that allow completely disabling given logging levels at compile time. One difference is, by default `slog` disables lowest logging levels.
 
 #### Do I have to pass `Logger` around?
 
