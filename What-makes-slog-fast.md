@@ -86,4 +86,8 @@ All key-values associated with logging records are taken as a [static array of r
 
 Most logging application won't ever print debug or trace level logging messages in production (release builds). That is why by default `slog` removes `trace!` and `debug!` logging statements at compile time. This can be overridden using `cargo`'s "feature flags", and makes both `trace!` and `debug!` practically free both performance and code-size wise. Hopefully that will encourage liberal usage, even in performance sensitive code.
 
-For a bit different reasons, `trace!` messages are by default not compiled in, even in debug builds: most of the time they just blow up the log, hidding what's important. When they are really needed, they can be re-enabled with "feature flags". 
+For a bit different reasons, `trace!` messages are by default not compiled in, even in debug builds: most of the time they just blow up the log, hidding what's important. When they are really needed, they can be re-enabled with "feature flags".
+
+## Support for `Async` logging
+
+`slog-extra::Async` is a generic `Drain` implementation that can offload any logging to a separate logging thread, via channels. Thanks to key-value pairs being wrapped in `Arc` and a [custom `struct` implementing `Serializer`](https://github.com/slog-rs/extra/blob/08b1e13a6adf28f08b5b2afb849d31250742b628/lib.rs#L97) it's quite cheap for the main thread to offload serialization, formatting, io accesses and any other logic, to another thread. 
