@@ -1,4 +1,4 @@
-Slog is quite simple to use, but very flexible. The following guides might help you get slog to do what you want fast. Feel free to reach out for more help on [slog gitter channel](https://gitter.im/slog-rs/slog).
+The followin guide is to help you start working with syslog. Feel free to reach out for more help on [slog gitter channel](https://gitter.im/slog-rs/slog), and explore other wiki pages for more information.
 
 * [I am writing a new application, and I want to use slog features.](#new-app)
 * [I have an existing application, and would like an easy way to use slog features](#existing-app)
