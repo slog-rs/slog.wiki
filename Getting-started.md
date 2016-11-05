@@ -1,10 +1,10 @@
 The followin guide is to help you start working with slog. Feel free to reach out for more help on [slog gitter channel](https://gitter.im/slog-rs/slog), and explore other wiki pages for more information.
 
-* [I am writing a new application, and I want to use slog features.](#new-app)
-* [I have an existing application, and would like an easy way to use slog features](#existing-app)
+* [I am writing a new application, and I want to use slog features.](#new-application)
+* [I have an existing application, and would like an easy way to use slog features](#existing-application)
 * [I want the users of my library to benefit from slog features](#lib).
 
-## [New application](#new-app)
+## New application
 
 * Check [slog - logging to terminal example](https://github.com/slog-rs/misc/blob/fdf9b8e6b31c881785a98287d9a7bc543326ef0a/examples/compact-format.rs)
 * Check [slog - logging to a file example](https://github.com/slog-rs/misc/blob/fdf9b8e6b31c881785a98287d9a7bc543326ef0a/examples/global_file_logger.rs)
