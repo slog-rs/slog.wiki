@@ -1,6 +1,6 @@
 ## Overview
 
-`slog` separates concepts of creating logging information (eg. `info!(log, "aborting operation")`) from actually handling log records ("writing them down somewhere" - eg. to a file). For log record creation `slog` provides `Logger`s that can form hierarchies. For log record handling the concept of `Drain`s (logging "Output") is introduced.
+`slog` separates concepts of creating logging information (eg. `info!(log, "aborting operation")`) from actually handling log records ("writing them down somewhere" - eg. to a file). For log record creation `slog` provides `Logger`s that can form hierarchies. For log record handling the concept of `Drain`s (logging "outputs") is introduced.
 
 ## Drains
 
