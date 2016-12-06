@@ -1,6 +1,6 @@
 ## Overview
 
-`slog` separates concepts of creating log records from actually handling log records. For Log record creation `slog` provides `Logger`s that can form hierarchies. For log record handling the concept of `Drain`s is introduced.
+`slog` separates concepts of creating logging information (eg. `info!(log, "aborting operation")`) from actually handling log records ("writing them down somewhere" - eg. to a file). For log record creation `slog` provides `Logger`s that can form hierarchies. For log record handling the concept of `Drain`s (logging "Output") is introduced.
 
 ## Drains
 
@@ -35,13 +35,14 @@ from an [drain-graph.rs example](https://github.com/dpc/slog-rs/blob/e442b590157
 The graph illustrating the drain-hierarchy created:
 
 ![slog drain hierarchy example](http://i.imgur.com/IYKCLTM.png)
+
 ## Loggers
 
 In `slog` any logging statement requires a `Logger` object.
 
 The first `Logger` created will always have to be a root `Logger` using [`slog::Logger::root`](http://dpc.pw/slog-rs/slog/struct.Logger.html#method.root). Any other `Logger` objects can be build from the existing ones as it's child, using [`slog::Logger::new`](http://dpc.pw/slog-rs/slog/struct.Logger.html#method.new).
 
-Each `Logger` has a list of keys and values pairs associated with it. Each time a child `Logger` is created it inherits all the pairs from its parent. These allows building a contextual information, that corresponds to the logical execution-level structure of the application, as opposed to the structure of the code itself.
+Each `Logger` has a list of key-value pairs associated with it. Each time a child `Logger` is created it inherits all the pairs from its parent. These allows building a contextual information, that corresponds to the logical execution-level structure of the application, as opposed to the structure of the code itself.
 
 Eg. An application has it's own context data like:
 
