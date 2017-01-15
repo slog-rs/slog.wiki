@@ -47,4 +47,13 @@ Yes. `slog-rs` provides the same `Cargo.toml`-defined `feature`-s that standard 
 
 #### Do I have to pass `Logger` around?
 
-Not really. You can help yourself using [`slog-scope`](https://crates.io/crates/slog-scope/).
+Not necessarily. You can help yourself using [`slog-scope`](https://crates.io/crates/slog-scope/).
+
+Note however that slog author advises not using `slog_scope` at all, and definitely not in libraries.
+
+The reason is: manually passing `Logger` gives maximum flexibility. Using `slog_scope` ties the logging data structure to the stacktrace, which is not the same a logging structure of your software. Especially libraries should expose full flexibility to their users.
+
+Usually `Logger` instances fit pretty neatly into data structures in your code representing resources, so it's not that hard to pass them in constructors, and use `info(self.log, ...)` everywhere. Feel free to ask around on gitter channel or check other libraries using `slog`.
+
+Libraries should follow [slog-using example library](https://github.com/slog-rs/example-lib).
+
