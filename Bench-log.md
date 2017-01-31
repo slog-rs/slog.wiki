@@ -1,5 +1,43 @@
 Benchmark dump archive. Starting from most recent ones.
 
+slog 1.4.1 - Probably just affected by compiler optimization improvements
+
+```
+test log_discard_empty                             ... bench:           2 ns/iter (+/- 0)
+test log_discard_i32closure                        ... bench:           2 ns/iter (+/- 0)
+test log_discard_i32val                            ... bench:           2 ns/iter (+/- 0)
+test log_discard_nonempty                          ... bench:           2 ns/iter (+/- 0)
+test log_discard_nonempty_10                       ... bench:           2 ns/iter (+/- 0)
+test log_filter_out_empty                          ... bench:           2 ns/iter (+/- 0)
+test log_stream_async_empty_json_blackbox_10       ... bench:         468 ns/iter (+/- 5)
+test log_stream_async_empty_json_blackbox_i32val   ... bench:         197 ns/iter (+/- 1)
+test log_stream_async_empty_json_blackbox_log_10   ... bench:         147 ns/iter (+/- 0)
+test log_stream_async_json_blackbox_10             ... bench:         494 ns/iter (+/- 4)
+test log_stream_async_json_blackbox_i32val         ... bench:         305 ns/iter (+/- 107)
+test log_stream_async_json_blackbox_log_10         ... bench:         220 ns/iter (+/- 9)
+test log_stream_empty_json_blackbox_10             ... bench:         448 ns/iter (+/- 23)
+test log_stream_empty_json_blackbox_i32closure     ... bench:          61 ns/iter (+/- 4)
+test log_stream_empty_json_blackbox_i32pushclosure ... bench:          61 ns/iter (+/- 1)
+test log_stream_empty_json_blackbox_i32val         ... bench:          61 ns/iter (+/- 1)
+test log_stream_empty_json_blackbox_log_10         ... bench:         481 ns/iter (+/- 47)
+test log_stream_empty_json_blackbox_strclosure     ... bench:         112 ns/iter (+/- 15)
+test log_stream_empty_json_blackbox_strpushclosure ... bench:          97 ns/iter (+/- 2)
+test log_stream_json_blackbox_10                   ... bench:       1,402 ns/iter (+/- 191)
+test log_stream_json_blackbox_i32closure           ... bench:         956 ns/iter (+/- 129)
+test log_stream_json_blackbox_i32pushclosure       ... bench:         938 ns/iter (+/- 21)
+test log_stream_json_blackbox_i32val               ... bench:         938 ns/iter (+/- 119)
+test log_stream_json_blackbox_log_10               ... bench:       1,507 ns/iter (+/- 203)
+test log_stream_json_blackbox_strclosure           ... bench:       1,017 ns/iter (+/- 96)
+test log_stream_json_blackbox_strpushclosure       ... bench:       1,024 ns/iter (+/- 125)
+test logger_clone_empty                            ... bench:          19 ns/iter (+/- 0)
+test logger_clone_nonempty                         ... bench:          21 ns/iter (+/- 1)
+test logger_new_empty                              ... bench:          21 ns/iter (+/- 2)
+test logger_new_nonempty                           ... bench:          54 ns/iter (+/- 7)
+test logger_new_nonempty_10                        ... bench:          58 ns/iter (+/- 5)
+test tmp_file_write_1b                             ... bench:         378 ns/iter (+/- 13)
+test tmp_file_write_1kib                           ... bench:         539 ns/iter (+/- 27)
+```
+
 `7347a13` - Switch `AsyncStramer` to use `slog_extra::Async`
 
 ```
