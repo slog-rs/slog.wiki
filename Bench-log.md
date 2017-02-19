@@ -1,5 +1,49 @@
 Benchmark dump archive. Starting from most recent ones.
 
+
+`slog-2.0.0-alpha`
+
+```
+test log_async_json_blackbox_00br_00_ow     ... bench:         145 ns/iter (+/- 2)
+test log_async_json_blackbox_00br_10_ow     ... bench:         136 ns/iter (+/- 1)
+test log_async_json_blackbox_10br_00ow      ... bench:         394 ns/iter (+/- 3)
+test log_async_json_blackbox_10br_10ow      ... bench:         392 ns/iter (+/- 3)
+test log_empty_json_blackbox_00br_10ow      ... bench:         100 ns/iter (+/- 5)
+test log_empty_json_blackbox_10br_10ow      ... bench:         178 ns/iter (+/- 17)
+test log_empty_json_blackbox_i32closure     ... bench:          31 ns/iter (+/- 2)
+test log_empty_json_blackbox_i32pushclosure ... bench:          30 ns/iter (+/- 1)
+test log_empty_json_blackbox_i32val         ... bench:          31 ns/iter (+/- 1)
+test log_empty_json_blackbox_strclosure     ... bench:          66 ns/iter (+/- 2)
+test log_empty_json_blackbox_strpushclosure ... bench:          54 ns/iter (+/- 2)
+test log_json_blackbox_10br_00ow            ... bench:         849 ns/iter (+/- 40)
+test log_json_blackbox_10br_10ow            ... bench:         963 ns/iter (+/- 63)
+test log_json_blackbox_i32closure           ... bench:         758 ns/iter (+/- 63)
+test log_json_blackbox_i32pushclosure       ... bench:         757 ns/iter (+/- 30)
+test log_json_blackbox_i32val               ... bench:         763 ns/iter (+/- 33)
+test log_json_blackbox_strclosure           ... bench:         794 ns/iter (+/- 70)
+test log_json_blackbox_strpushclosure       ... bench:         776 ns/iter (+/- 55)
+test logger_child_00prev_00new              ... bench:          46 ns/iter (+/- 4)
+test logger_child_00prev_10new              ... bench:          56 ns/iter (+/- 3)
+test logger_child_10prev_00new              ... bench:          41 ns/iter (+/- 1)
+test logger_child_10prev_10new              ... bench:          55 ns/iter (+/- 15)
+test logger_clone                           ... bench:          19 ns/iter (+/- 0)
+test logger_clone_10prev                    ... bench:          19 ns/iter (+/- 1)
+test tmp_file_write_1b                      ... bench:         367 ns/iter (+/- 7)
+test tmp_file_write_1kib                    ... bench:         509 ns/iter (+/- 29)
+test x100::log_discard_00br_00ow_x100       ... bench:         343 ns/iter (+/- 34)
+test x100::log_discard_00br_10ow_x100       ... bench:         343 ns/iter (+/- 15)
+test x100::log_discard_10br_00ow_x100       ... bench:       1,049 ns/iter (+/- 74)
+test x100::log_discard_u32closure_x100      ... bench:         410 ns/iter (+/- 30)
+test x100::log_discard_u32val_x100          ... bench:         411 ns/iter (+/- 24)
+test x100::log_filter_out_empty_x100        ... bench:         268 ns/iter (+/- 18)
+test x1::log_discard_00br_00ow_x1           ... bench:           3 ns/iter (+/- 0)
+test x1::log_discard_00br_10ow_x1           ... bench:           3 ns/iter (+/- 0)
+test x1::log_discard_10br_00ow_x1           ... bench:           3 ns/iter (+/- 0)
+test x1::log_discard_u32closure_x1          ... bench:           3 ns/iter (+/- 0)
+test x1::log_discard_u32val_x1              ... bench:           3 ns/iter (+/- 0)
+test x1::log_filter_out_empty_x1            ... bench:           2 ns/iter (+/- 0)
+```
+
 slog 1.4.1 - Probably just affected by compiler optimization improvements
 
 ```
