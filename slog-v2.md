@@ -20,7 +20,7 @@ Slog v2 will is being developed in the 0.x.y model, that was used to release `1.
 It's recommended to use the following to specify the dependeny on pre-release versions of crates ported to slog.
 
 ```
-slog = "`2.0.0-x"
+slog = "2.0.0-x"
 ```
 
 eg.
