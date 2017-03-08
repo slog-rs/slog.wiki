@@ -1,5 +1,7 @@
 # Status
 
+Slog v2 is striving to be usable and in good shape now. API breaking changes between `2.0.0-x` versions are possible, but if you use `~` operator you should not have to deal with unexpected breakage.
+
 ## Latest set of ported core crates
 
 ```
