@@ -15,6 +15,20 @@ slog-bunyan = "2.0.0-1.0"
 slog-term = "2.0.0-2.0"
 slog-stdlog = "2.0.0-0.2"
 slog-envlogger = "2.0.0-1.0"
+# still need porting
+slog-syslog
+slog-journald
+slog-cadence
+slog-html
+slog-kvfilter
+slog-config
+slog-example-lib
+slog-atomic
+# obsoleted
+slog-extra
+slog-stream
+slog-serde
+slog-scope-stdlog
 ```
 
 ## Using slog v2 and versioning
