@@ -5,13 +5,15 @@ Slog v2 is striving to be usable and in good shape now. API breaking changes bet
 ## Latest set of ported core crates
 
 ```
-slog = "2.0.0-1.0"
-slog-async = "2.0.0-1.0"
-slog-json = "2.0.0-1.0"
+# all core improvements and ideas implemented; hopefully no more breaking changes coming;
+slog = "2.0.0-2.0"
+slog-async = "2.0.0-2.0"
+slog-scope = "2.0.0-2.0"
+slog-json = "2.0.0-2.0"
 slog-bunyan = "2.0.0-1.0"
-slog-term = "2.0.0-1.0"
-slog-scope = "2.0.0-1.0"
-slog-stdlog = "2.0.0-0.1"
+# some breaking changes still possible
+slog-term = "2.0.0-2.0"
+slog-stdlog = "2.0.0-0.2"
 slog-envlogger = "2.0.0-1.0"
 ```
 
@@ -19,7 +21,7 @@ slog-envlogger = "2.0.0-1.0"
 
 Slog v2 will is being developed in the 0.x.y model, that was used to release `1.0.0`. `slog 2.0.0-1.0` should be treated as `0.1.0` version was, just working toward `2.0.0` release.
 
-It's recommended to use the following to specify the dependeny on pre-release versions of crates ported to slog. eg.
+It's recommended to use the following to specify the dependency on pre-release versions of crates ported to slog. eg.
 
 ```
 slog = ~2.0.0-1"
