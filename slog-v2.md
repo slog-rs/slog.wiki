@@ -16,8 +16,8 @@ slog-term = "2.0.0-2.0"
 slog-stdlog = "2.0.0-0.2"
 slog-envlogger = "2.0.0-1.0"
 slog-atomic = "2.0.0-1.0"
+slog-syslog = "0.9.0"
 # still need porting
-slog-syslog
 slog-journald
 slog-cadence
 slog-html
