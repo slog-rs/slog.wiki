@@ -6,7 +6,7 @@ Slog v2 is striving to be usable and in good shape now. API breaking changes bet
 
 ```
 # all core improvements and ideas implemented; hopefully no more breaking changes coming;
-slog = "2.0.0-2.0"
+slog = "2.0.0-2.1"
 slog-async = "2.0.0-2.0"
 slog-scope = "2.0.0-2.0"
 slog-json = "2.0.0-2.0"
