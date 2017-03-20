@@ -6,7 +6,7 @@ Slog v2 is striving to be usable and in good shape now. API breaking changes bet
 
 ```
 # all core improvements and ideas implemented; hopefully no more breaking changes coming;
-slog = "2.0.0-2.1"
+slog = "2.0.0-2.2"
 slog-async = "2.0.0-2.0"
 slog-scope = "2.0.0-2.0"
 slog-json = "2.0.0-2.0"
@@ -17,12 +17,12 @@ slog-stdlog = "2.0.0-0.2"
 slog-envlogger = "2.0.0-1.0"
 slog-atomic = "2.0.0-1.0"
 slog-syslog = "0.9.0"
+slog-config = "0.3.0"
 # still need porting
 slog-journald
 slog-cadence
 slog-html
 slog-kvfilter
-slog-config
 slog-example-lib
 # obsoleted
 slog-extra
