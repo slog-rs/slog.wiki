@@ -3,7 +3,7 @@
 
 * Unified and simplified logging macros structure and ordering.
 * Added [logging Record `tags`](https://docs.rs/slog/2.0.1/slog/macro.log.html#tags)
-* Refactored key-value pairs traits and structures and overall handling.
+* Refactored key-value pairs under [`KV` trait](https://docs.rs/slog/2.0.1/slog/trait.KV.html)
   * It's now possible to `impl KV for MyStruct`.
   * `kv!` can be used to create on stack key-value list.
   * [`KV`-implementing data can appear on the key-value list directly.](https://docs.rs/slog/2.0.1/slog/macro.log.html#own-implementations-of-kv-and-value)
