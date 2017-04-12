@@ -6,7 +6,7 @@
 * Refactored key-value pairs traits and structures and overall handling.
   * It's now possible to `impl KV for MyStruct`.
   * `kv!` can be used to create on stack key-value list.
-  * `KV`-implementing data can appear
+  * `KV`-implementing data can appear on the key-value list directly.
 * Support chaining of `OwnedKVList`s. Existing `Logger` can be used as a `Drain`
   to allow custom handling logic for a part of the logging hierarchy.
 * Added associated `Ok` type to `Drain`. 
