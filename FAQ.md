@@ -9,9 +9,9 @@ extern crate slog_stdlog;
 
 fn main() {
      slog_stdlog::init().unwrap();
-     // Note: this `info!(...)` macro comes from `log` crate, but it will
-     // delivered to slog handling
-     // See https://docs.rs/slog-stdlog/1.1.0/slog_stdlog/fn.set_logger.html
+     // Note: this `info!(...)` macro comes from `log` crate, but `slog-stdlog`
+     // registered itself above and will delivered it to current `slog-scope`
+     // `Logger`. See respective documentation for more information.
      info!("standard logging redirected to slog");
  }
 ```
@@ -24,7 +24,7 @@ extern crate log;
 extern crate slog_envlogger;
 
 fn main() {
-     slog_envlogger::init().unwrap();
+     let _guard = slog_envlogger::init().unwrap();
      // Note: this `info!(...)` macro comes from `log` crate
      info!("standard logging redirected to slog");
  }
