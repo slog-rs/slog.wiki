@@ -17,7 +17,7 @@
 * `slog-term` provides open `io`  traits to allow multiple terminal / file writing backends.
 * `DrainExt` has been removed and utility methods moved directly to `Drain`
 * `slog-stdlog` utilizes `slog-scope` directly.
-* Support for "typed` `Logger`s to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
+* Support for "typed" `Logger`s to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
 
 # Status
 
