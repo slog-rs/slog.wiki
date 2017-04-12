@@ -19,7 +19,7 @@
 * `slog-term` default `Decorator`s use `term` crate and should work correctly on all supported OSes.
 * `DrainExt` has been removed and utility methods moved directly to `Drain`
 * `slog-stdlog` utilizes `slog-scope` directly.
-* Support for "typed" `Logger`s to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
+* [Support for "typed" `Logger`s](https://docs.rs/slog/2.0.1/slog/struct.Logger.html#method.root_typed) to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
 
 # Status
 
