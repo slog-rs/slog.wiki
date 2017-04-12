@@ -22,11 +22,14 @@
 
 # Status
 
-Core slog v2 is considered ready.
+Core slog v2 crate is stable. Majority of core feature crates are ready and working,
+and will have stable releases after getting more confidence in their APIs.
 
-## Latest set of ported core crates
+Your feedback and opinions can speed up the stabilization process.
 
-This list might not be up to date. Feel free to update.
+## Per-crate status
+
+This list might not be up to date. Feel free to edit.
 
 ```
 # all core improvements and ideas implemented; hopefully no more breaking changes coming;
