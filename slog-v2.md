@@ -2,11 +2,12 @@
 
 
 * Unified and simplified logging macros structure and ordering.
-* Added logging Record `tags`
+* Added [logging Record `tags`](https://docs.rs/slog/2.0.1/slog/macro.log.html#tags)
 * Refactored key-value pairs traits and structures and overall handling.
   * It's now possible to `impl KV for MyStruct`.
   * `kv!` can be used to create on stack key-value list.
-  * `KV`-implementing data can appear on the key-value list directly.
+  * [`KV`-implementing data can appear on the key-value list directly.](https://docs.rs/slog/2.0.1/slog/macro.log.html#own-implementations-of-kv-and-value)
+  * [Support for `fmt::Debug` an `fmt::Display values](https://docs.rs/slog/2.0.1/slog/macro.log.html#fmtdisplay-and-fmtdebug-values)
 * Support chaining of `OwnedKVList`s. Existing `Logger` can be used as a `Drain`
   to allow custom handling logic for a part of the logging hierarchy.
 * Added associated `Ok` type to `Drain`. 
