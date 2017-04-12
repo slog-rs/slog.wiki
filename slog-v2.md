@@ -33,14 +33,15 @@ Your feedback and opinions can speed up the stabilization process.
 This list might not be up to date. Feel free to edit.
 
 ```
+# 2.0.0 and above
+slog
+slog-async
+slog-scope
 # all core improvements and ideas implemented; hopefully no more breaking changes coming;
-slog = "2.0.0-3.1"
-slog-async = "2.0.0-3.0"
-slog-scope = "2.0.0-3.0"
-slog-json = "2.0.0-3.0"
-slog-bunyan = "2.0.0-3.0"
+slog-json = "2.0.0-4.0"
+slog-bunyan = "2.0.0-4.0"
 # some breaking changes still possible
-slog-term = "2.0.0-3.0"
+slog-term = "2.0.0-4.0"
 slog-stdlog = "2.0.0-0.2"
 slog-envlogger = "2.0.0-1.0"
 slog-atomic = "2.0.0-1.0"
