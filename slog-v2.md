@@ -1,8 +1,31 @@
+# Major changes overview
+
+
+* Unified and simplified logging macros structure and ordering.
+* Added logging Record `tags`
+* Refactored key-value pairs traits and structures and overall handling.
+  * It's now possible to `impl KV for MyStruct`.
+  * `kv!` can be used to create on stack key-value list.
+  * `KV`-implementing data can appear
+* Support chaining of `OwnedKVList`s. Existing `Logger` can be used as a `Drain`
+  to allow custom handling logic for a part of the logging hierarchy.
+* Added associated `Ok` type to `Drain`. 
+* Support for `Drain`s unwind safety. 
+* Refactored `Record` to optimize performance on async operations.
+* `slog-extra` has been renamed to `slog-async` since that's the only functionality it contained. 
+* `slog-stream` is obsoleted and won't be used in `slog v2` at all. It was a wrong abstraction. `Decorators` functionality was moved to `slog-term`.
+* `slog-term` provides open `io`  traits to allow multiple terminal / file writing backends.
+* `DrainExt` has been removed and utility methods moved directly to `Drain`
+* `slog-stdlog` utilizes `slog-scope` directly.
+* Support for "typed` `Logger`s to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
+
 # Status
 
-Slog v2 is striving to be usable and in good shape now. API breaking changes between `2.0.0-x` versions are possible, but if you use `~` operator you should not have to deal with unexpected breakage.
+Core slog v2 is considered ready.
 
 ## Latest set of ported core crates
+
+This list might not be up to date. Feel free to update.
 
 ```
 # all core improvements and ideas implemented; hopefully no more breaking changes coming;
@@ -10,7 +33,7 @@ slog = "2.0.0-3.1"
 slog-async = "2.0.0-3.0"
 slog-scope = "2.0.0-3.0"
 slog-json = "2.0.0-3.0"
-slog-bunyan = "2.0.0-1.0"
+slog-bunyan = "2.0.0-3.0"
 # some breaking changes still possible
 slog-term = "2.0.0-3.0"
 slog-stdlog = "2.0.0-0.2"
@@ -33,29 +56,10 @@ slog-scope-stdlog - use slog-scope instead
 
 ## Using slog v2 and versioning
 
-Slog v2 will is being developed in the 0.x.y model, that was used to release `1.0.0`. `slog 2.0.0-1.0` should be treated as `0.1.0` version was, just working toward `2.0.0` release.
+Slog v2 ecosystem was (and is stil) being developed in the 0.x.y pre-release model. `slog 2.0.0-1.0` should be treated as `0.1.0` version was, just working toward `2.0.0` release.
 
 It's recommended to use the following to specify the dependency on pre-release versions of crates ported to slog. eg.
 
 ```
-slog = ~2.0.0-1"
+slog-term = ~2.0.0-3"
 ````
-
-## Changes overview
-### Core crate:
-
-
-* Refactored key-value pairs traits and structures
-* Renamed some types
-* Support chaining of `OwnedKVList`s
-* Added associated `Ok` type to `Drain`
-* Refactored `Record` to optimize performance on async
-  operations
-* Minimal rustc version required: `1.15.0`
-* `DrainExt` has been removed and utility methods moved directly to `Drain`
-
-### Other crates
-
-* `slog-extra` has been renamed to `slog-async` since that's the only functionality it contained. 
-* `slog-stream` is obsoleted and won't be used in `slog v2` at all. It was a wrong abstraction. `Decorators` functionality will be moved directly to `slog-term`.
-* `slog-term` will provide open `io`  traits to allow multiple terminal / file writing backends.
