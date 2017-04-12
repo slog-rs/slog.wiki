@@ -14,7 +14,8 @@
 * Refactored `Record` to optimize performance on async operations.
 * `slog-extra` has been renamed to `slog-async` since that's the only functionality it contained. 
 * `slog-stream` is obsoleted and won't be used in `slog v2` at all. It was a wrong abstraction. `Decorators` functionality was moved to `slog-term`.
-* `slog-term` provides open `io`  traits to allow multiple terminal / file writing backends.
+* `slog-term` provides open `Decorator` traits to allow multiple terminal / file writing backends.
+* `slog-term` default `Decorator`s use `term` crate and should work correctly on all supported OSes.
 * `DrainExt` has been removed and utility methods moved directly to `Drain`
 * `slog-stdlog` utilizes `slog-scope` directly.
 * Support for "typed" `Logger`s to allow squeezing last drops of performance possible, at the cost of `T` in `Logger<T>`.
