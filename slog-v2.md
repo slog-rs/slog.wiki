@@ -33,20 +33,7 @@ Your feedback and opinions can speed up the stabilization process.
 This list might not be up to date. Feel free to edit.
 
 ```
-# 2.0.0 and above
-slog
-slog-async
-slog-scope
-slog-json
-slog-bunyan
-slog-stdlog
-# some breaking changes still possible
-slog-term = "2.0.0-4.0"
-slog-envlogger = "2.0.0-1.0"
-slog-atomic = "2.0.0-1.0"
-slog-syslog = "0.10.0"
-slog-config = "0.3.0"
-# still need porting
+# still need porting to v2
 slog-journald
 slog-cadence
 slog-html
