@@ -6,8 +6,7 @@ The followin guide is to help you start working with slog. Feel free to reach ou
 
 ## New application
 
-* Check [slog - logging to terminal example](https://github.com/slog-
-rs/term/blob/master/examples/compact.rs)
+* Check [slog - logging to terminal example](https://github.com/slog-rs/term/blob/master/examples/compact.rs)
 * Check [slog - logging to a file example](https://github.com/slog-rs/misc/blob/master/examples/global_file_logger.rs)
 * Check how [mussh (ssh multiplexer) setups up custom slog logging](https://github.com/rustyhorde/mussh/blob/a68f7743a2618ce961bfab8cf968f6a4acf9d17c/src/run/mod.rs#L116)
 * Check how [shadowsocks-rust setups up custom slog logging](https://github.com/loggerhead/shadowsocks-rust/blob/master/src/my_logger.rs)
