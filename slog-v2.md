@@ -45,13 +45,3 @@ slog-stream - use `Decorator` in slog-term instead
 slog-serde - wasn't useful enough
 slog-scope-stdlog - use slog-scope instead
 ```
-
-## Using slog v2 and versioning
-
-Slog v2 ecosystem was (and is stil) being developed in the 0.x.y pre-release model. `slog 2.0.0-1.0` should be treated as `0.1.0` version was, just working toward `2.0.0` release.
-
-It's recommended to use the following to specify the dependency on pre-release versions of crates ported to slog. eg.
-
-```
-slog-term = ~2.0.0-3"
-````
