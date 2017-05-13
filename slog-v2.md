@@ -34,7 +34,6 @@ This list might not be up to date. Feel free to edit.
 
 ```
 # still need porting to v2
-slog-journald
 slog-cadence
 slog-html
 slog-kvfilter
