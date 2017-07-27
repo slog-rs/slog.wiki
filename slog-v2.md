@@ -36,7 +36,6 @@ This list might not be up to date. Feel free to edit.
 # still need porting to v2
 slog-cadence
 slog-html
-slog-kvfilter
 slog-example-lib
 # obsoleted
 slog-extra - contained just `async` so is not `slog-async`
