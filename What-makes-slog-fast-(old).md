@@ -1,4 +1,4 @@
-*This has been written for slog v1. Some slog v2 details are slightly different but attention to performance is the same. Slog v2 is generally marginally faster than slog v1.*
+**This has been written for slog v1. Some slog v2 details are slightly different but attention to performance is the same. Slog v2 is generally marginally faster than slog v1.**
 
 Rust is extremely well suited for writing efficient, performance conscious code. Bellow is the description of the methods that slog implementation is using to achieve great performance.
 
