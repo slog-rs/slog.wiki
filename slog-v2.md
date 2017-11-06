@@ -2,12 +2,12 @@
 
 
 * Unified and simplified logging macros structure and ordering.
-* Added [logging Record `tags`](https://docs.rs/slog/2.0.1/slog/macro.log.html#tags)
-* Refactored key-value pairs under [`KV` trait](https://docs.rs/slog/2.0.1/slog/trait.KV.html)
+* Added [logging Record `tags`](https://docs.rs/slog/2.0.*/slog/macro.log.html#tags)
+* Refactored key-value pairs under [`KV` trait](https://docs.rs/slog/2.0.*/slog/trait.KV.html)
   * It's now possible to `impl KV for MyStruct`.
   * `kv!` can be used to create on stack key-value list.
-  * [`KV`-implementing data can appear on the key-value list directly.](https://docs.rs/slog/2.0.1/slog/macro.log.html#own-implementations-of-kv-and-value)
-  * [Support for `fmt::Debug` an `fmt::Display values](https://docs.rs/slog/2.0.1/slog/macro.log.html#fmtdisplay-and-fmtdebug-values)
+  * [`KV`-implementing data can appear on the key-value list directly.](https://docs.rs/slog/2.0.*/slog/macro.log.html#own-implementations-of-kv-and-value)
+  * [Support for `fmt::Debug` an `fmt::Display values](https://docs.rs/slog/2.0.*/slog/macro.log.html#fmtdisplay-and-fmtdebug-values)
 * Support chaining of `OwnedKVList`s. Existing `Logger` can be used as a `Drain`
   to allow custom handling logic for a part of the logging hierarchy.
 * Added associated `Ok` type to `Drain`. 
@@ -19,7 +19,7 @@
 * `slog-term` default `Decorator`s use `term` crate and should work correctly on all supported OSes.
 * `DrainExt` has been removed and utility methods moved directly to `Drain`
 * `slog-stdlog` utilizes `slog-scope` directly.
-* [Support for "typed" `Logger`s](https://docs.rs/slog/2.0.1/slog/struct.Logger.html#method.root_typed) to allow squeezing last drops of performance possible, at the ergonomic cost of `T` in `Logger<T>`.
+* [Support for "typed" `Logger`s](https://docs.rs/slog/2.0.*/slog/struct.Logger.html#method.root_typed) to allow squeezing last drops of performance possible, at the ergonomic cost of `T` in `Logger<T>`.
 
 # Status
 
