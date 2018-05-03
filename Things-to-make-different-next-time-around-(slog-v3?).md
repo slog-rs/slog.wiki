@@ -1,3 +1,5 @@
+If this is to ever happen, it should happen after `log` is 1.0 or has settled enough so there's a clear compatibility story here.
+
 * The whole defaulting to disable debug and trace in release build is probably a bad idea.
 * The stuff that is behind flags now, should be standard.
 * `Drain::log` to take `&SendSyncRefUnwindSafeKV` or something, instead of `Owned`.
