@@ -5,3 +5,4 @@
 * https://github.com/slog-rs/slog/issues/169
 * Support named format arguments with nicness like `{foo:02X}`  - probably requires turning macros into procedural macros.
 * Use `serde-erased` instead of `Serializer`? https://github.com/rust-lang-nursery/log/issues/149#issuecomment-369130459
+* use `failure::Error` for error handling?
