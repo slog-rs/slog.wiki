@@ -2,3 +2,4 @@
 * The stuff that is behind flags now, should be standard.
 * `Drain::log` to take `&SendSyncRefUnwindSafeKV` or something, instead of `Owned`.
 * Make `Logger` a trait so people can extend it.
+* https://github.com/slog-rs/slog/issues/169
