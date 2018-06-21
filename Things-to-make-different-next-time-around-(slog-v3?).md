@@ -13,6 +13,6 @@ If this is to ever happen, it should happen after `log` is 1.0 or has settled en
 
 `Logger` and `Drain` are kind of the same thing. `Logger` is just an intance of `Drain`. So we should take `Drain` everywhere where `Logger` was expected?
 
-`serde_erased` is not stable and the API serde has is clunky&heavy for this usecase.
+`serde_erased` is not stable ...
 
 https://github.com/serde-rs/serde/issues/1319 so we can use `impl Value for T where T : serde::Serialize` ?
