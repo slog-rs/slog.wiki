@@ -8,3 +8,7 @@ If this is to ever happen, it should happen after `log` is 1.0 or has settled en
 * Support named format arguments with nicness like `{foo:02X}`  - probably requires turning macros into procedural macros.
 * Use `serde-erased` instead of `Serializer`? https://github.com/rust-lang-nursery/log/issues/149#issuecomment-369130459
 * use `failure::Error` for error handling?
+
+### Notes:
+
+`Logger` and `Drain` are kind of the same thing. `Logger` is just an intance of `Drain`. So we should take `Drain` everywhere where `Logger` was expected?
