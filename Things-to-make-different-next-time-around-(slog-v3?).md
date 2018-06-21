@@ -12,3 +12,5 @@ If this is to ever happen, it should happen after `log` is 1.0 or has settled en
 ### Notes:
 
 `Logger` and `Drain` are kind of the same thing. `Logger` is just an intance of `Drain`. So we should take `Drain` everywhere where `Logger` was expected?
+
+`serde_erased` is not stable and the API serde has is clunky&heavy for this usecase.
