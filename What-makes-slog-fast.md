@@ -80,7 +80,7 @@ Most of the time, most of the logging statements will be ignored due to their lo
 
 Taking current system time is slow. That's why `Record` does not contain any timestamp. If any `Drain` wants to print it - it will have to take it manually. This also avoids `slog` core crate mandate a time library to use by its users and custom `Drain` implementation.
 
-Formatting logging message takes time, so [`Record<'a>` contains `Arguments<'a>`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L123) and [defers it's formatting until some drain eg. prints it](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/term/lib.rs#L70).
+Formatting logging message takes time, so [`Record<'a>` contains `Arguments<'a>`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/_logger.rs#L123) and [defers its formatting until some drain eg. prints it](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/crates/term/lib.rs#L70).
 
 All key-value pairs associated with logging records are taken as a [static array of references](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L553). All key-value pairs associated with loggers are [Arc-chained vectors of Boxed values](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L558) to avoid having to copy them. [`Serialize trait`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/ser.rs#L73) makes it possible to defer actual serialization of any key-value pairs to the time when it's actually required.
 
