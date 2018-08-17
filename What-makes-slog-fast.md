@@ -84,6 +84,16 @@ Formatting logging message takes time, so [`Record<'a>` contains `Arguments<'a>`
 
 All key-value pairs associated with logging records are taken as a [static array of references](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L553). All key-value pairs associated with loggers are [Arc-chained vectors of Boxed values](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/lib.rs#L558) to avoid having to copy them. [`Serialize trait`](https://github.com/dpc/slog-rs/blob/e399bb7b026f9838b74b95fb6bf299494796ea1e/src/ser.rs#L73) makes it possible to defer actual serialization of any key-value pairs to the time when it's actually required.
 
+However, the arguments themselves are normally evaluated and passed down the `Drain` hierarchy even if 
+the log is discarded. To deal with that a lazy closure can be used:
+
+```
+// Closures can be used for lazy evaluation:
+// This `slow_fib` won't be evaluated, as the current drain discards
+// "trace" level logging records.
+debug!(log, "debug"; "lazy-closure" => FnValue(|_ : &Record| slow_fib(40)));
+```
+
 ## Compile time logging filtering
 
 Most logging application won't ever print debug or trace level logging messages in production (release builds). That is why by default `slog` removes `trace!` and `debug!` logging statements at compile time. This can be overridden using `cargo`'s "feature flags", and makes both `trace!` and `debug!` practically free both performance and code size wise. Hopefully, that will encourage liberal usage, even in performance sensitive code.
