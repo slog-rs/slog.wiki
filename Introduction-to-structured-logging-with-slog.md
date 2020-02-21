@@ -10,7 +10,7 @@ Since usually only the end application itself, knows the details on which logs, 
 
 Let's take a look at the simplest `Drain`: a [`slog::Discard`](https://docs.rs/slog/*/slog/struct.Discard.html) . It's a drain that simply drops any logging records that are send to it. Because of that, it can never return any error: `type Error = Never`.
 
-A more interesting `Drain` is a [`slog::LevelFilter`](https://docs.rs/slog/*/slog/struct.LevelFilter.html). It's a generic struct that wraps another drain (`D : Drain`), and forwards to it only logging `Record`s that have logging level equal or higher then a given value. Because the underlying drain can potentially return an error, `LevelFilter` will return such error (`type Error = D::Error`).
+A more interesting `Drain` is a [`slog::LevelFilter`](https://docs.rs/slog/*/slog/struct.LevelFilter.html). It's a generic struct that wraps another drain (`D : Drain`), and forwards to it only logging `Record`s that have logging level equal or higher than a given value. Because the underlying drain can potentially return an error, `LevelFilter` will return such error (`type Error = D::Error`).
 
 `LevelFilter` shows another benefit of `slog` `Drain`s - they are composable. Due to Rust generic system, multiple drains can be combined together, and compiled to very efficient code, with endless possibilities for writing new `Drain`s providing new features.
 
