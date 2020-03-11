@@ -57,3 +57,6 @@ Usually `Logger` instances fit pretty neatly into data structures in your code r
 
 It's advised that libraries follow [slog-enabled example library](https://github.com/slog-rs/example-lib).
 
+## My logs are not captured in unit tests
+
+Use [TestStdoutWriter](https://docs.rs/slog-term/2.5.0/slog_term/struct.TestStdoutWriter.html)
