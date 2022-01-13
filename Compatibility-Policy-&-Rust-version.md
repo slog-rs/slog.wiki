@@ -21,13 +21,13 @@ This will cause *only* the patch version to be updated upon a `cargo update`
 call, and therefore cannot break due to new features, or bumped minimum
 versions of Rust.
 
-#### Minimum Version of Rust
+#### Minimum Supported Rust Version
+`slog` and its ecosystem is guaranteed to support current stable Rust, minus
+15 releases, but may work with prior releases as well. For example, the current
+stable Rust at the time of this writing is 1.57.0, meaning `slog` is guaranteed
+to compile with 1.42.0. However, (as of the time of this writing) we [actually support Rust 1.23](https://github.com/slog-rs/slog/blob/072bf894a809dfbb138a687bc008a80e9937732d/Cargo.toml#L28), which is much older than the minimum requirement.
 
-`slog` and it's ecosystem officially supports current stable Rust, minus
-two releases, but may work with prior releases as well. For example, current
-stable Rust at the time of this writing is 1.13.0, meaning `slog` is guaranteed
-to compile with 1.11.0 and beyond.  At the 1.14.0 release, `slog` will be
-guaranteed to compile with 1.12.0 and beyond, etc.
-
-Upon bumping the minimum version of Rust (assuming it's within the stable-2
+Upon bumping the minimum version of Rust (assuming it's within the stable-15
 range), it *must* be clearly annotated in the `CHANGELOG.md`
+
+See PR #296 for more details on to this policy (we actually made it stricter)
